@@ -1,0 +1,16 @@
+{
+  "appId": "com.alsico.qc.dev",
+  "appName": "ALSICO QC",
+  "webDir": "dist",
+  "backgroundColor": "#162235",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "hidden": false
+    }
+  }
+}

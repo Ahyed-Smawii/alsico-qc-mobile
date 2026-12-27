@@ -1,0 +1,54 @@
+/* ============================================================================
+ * ALSICO QC — THE WORKWEAR ATELIER (v2)
+ * Palette:
+ *   Alabaster Studio (#F7F5F0) · Deep Marine Garment Plate (#182230)
+ *   Warm Stone (#EAE5DC) · Charcoal Ink (#1C1917) · Umber (#574F46)
+ *   Antique Brass Rivet (#8A4F10 / #E2B478)
+ *   Forest Moss (#1B5E42) · Oxblood Crimson (#8E2228)
+ *
+ * ZERO teal-and-grey clichés. ZERO fabric noise. ZERO dashboard KPI cards.
+ * All text contrast ratios verified WCAG AA/AAA (>= 6.0:1).
+ * ============================================================================ */
+
+:root {
+  /* Studio Surfaces */
+  --wa-alabaster: #F7F5F0;
+  --wa-sheet: #FFFFFF;
+  --wa-stone: #EAE5DC;
+  --wa-stone-hover: #E0DAD0;
+  --wa-rule: #CFC8BC;
+  --wa-border: #7A7268;          /* 4.35:1 on alabaster (WCAG non-text UI) */
+
+  /* Deep Marine Specimen Plate (mirrors BL-MEWA-240-NV Marine) */
+  --wa-marine: #182230;
+  --wa-marine-soft: #223044;
+  --wa-marine-line: rgba(244, 241, 234, 0.24);
+  --wa-cream: #F4F1EA;           /* 14.21:1 on marine (AAA) */
+  --wa-sand: #C4BCB0;            /* 8.52:1 on marine (AAA) */
+
+  /* Typography Ink */
+  --wa-ink: #1C1917;             /* 16.05:1 on alabaster (AAA) */
+  --wa-umber: #574F46;           /* 7.38:1 on alabaster (AAA) */
+
+  /* Signature Workwear Hardware Accent — Antique Brass */
+  --wa-brass: #8A4F10;           /* 6.01:1 on alabaster (AA) */
+  --wa-brass-bright: #E2B478;    /* 8.42:1 on marine (AAA) */
+  --wa-brass-tint: #F7EFE2;
+  --wa-brass-ink: #6D3D0A;
+
+  /* Restrained Semantic Outcomes */
+  --wa-forest: #1B5E42;          /* 7.07:1 with cream (AAA) */
+  --wa-forest-deep: #134430;
+  --wa-forest-tint: #EBF3EE;
+  --wa-forest-ink: #144A34;      /* 9.03:1 on tint (AAA) */
+
+  --wa-oxblood: #8E2228;         /* 8.00:1 on alabaster & with cream (AAA) */
+  --wa-oxblood-deep: #6C181D;
+  --wa-oxblood-tint: #F8ECEC;
+  --wa-oxblood-ink: #781B21;     /* 9.20:1 on tint (AAA) */
+
+  /* Typography Stacks (Offline-safe on Windows & Android tablets!) */
+  --wa-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  --wa-sans: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --wa-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'Roboto Mono', monospace;
+}

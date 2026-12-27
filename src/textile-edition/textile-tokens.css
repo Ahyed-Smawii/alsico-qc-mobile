@@ -1,0 +1,69 @@
+/* ============================================================================
+ * ALSICO QC — PREMIUM INDUSTRIAL / TEXTILE OPERATIONS
+ * Design Tokens (Isolated Preview — does NOT touch existing tokens.css)
+ *
+ * Palette anchored on:
+ *   Warm Ivory (#F4F1EA) · Paper (#FCFBF8) · Soft Steel (#EAE6DD / #525E69)
+ *   Ink Navy (#10212E) · Graphite (#2C3640) · Petrol Teal (#0E5A63)
+ *
+ * Semantic outcomes applied through refined accents, rails & subtle tints —
+ * NEVER giant saturated green/amber/red wallpaper blocks.
+ *
+ * All text pairs verified >= 5.9:1 (WCAG AA / AAA). Control borders >= 3.9:1.
+ * ============================================================================ */
+
+:root {
+  /* Surfaces — Warm Tactile Paper & Steel */
+  --tx-canvas: #F4F1EA;             /* Warm ivory atelier ground */
+  --tx-surface: #FCFBF8;            /* Crisp off-white technical sheet */
+  --tx-surface-muted: #EAE6DD;      /* Soft steel-linen recessed plate */
+  --tx-surface-hover: #EFECE5;
+
+  /* Typography Ink — Deep Navy & Graphite */
+  --tx-navy: #10212E;               /* 15.87:1 on paper (AAA) */
+  --tx-graphite: #2C3640;           /* 11.88:1 on paper (AAA) */
+  --tx-steel: #525E69;              /* 6.41:1 on paper (AA) */
+  --tx-steel-deep: #4B5763;         /* 6.55:1 on ivory (AA), 5.93:1 on linen (AA) */
+  --tx-inverse: #FCFBF8;
+
+  /* Restrained Brand Accent — Petrol Teal */
+  --tx-petrol: #0E5A63;             /* 7.63:1 with paper/inverse (AAA) */
+  --tx-petrol-deep: #094148;
+  --tx-petrol-tint: #E6F0F1;
+
+  /* Structural Linework & Stitch Signatures */
+  --tx-rule: #CFCAC0;               /* Fine solid rule (decorative) */
+  --tx-stitch: #B5AEA1;             /* Subtle tailoring seam divider */
+  --tx-border-ui: #6F7880;          /* 4.34:1 on paper, 3.98:1 on ivory (WCAG UI) */
+  --tx-border-strong: #394652;      /* High-emphasis active mechanical edge */
+
+  /* Semantic Operational Colours (Restrained & Authoritative) */
+  --tx-ok: #0F6A4A;                 /* 6.38:1 on paper (AA) */
+  --tx-ok-ink: #0B533A;             /* 7.99:1 on tint (AAA) */
+  --tx-ok-tint: #E8F3EE;
+  --tx-ok-tint-active: #D5EADF;
+
+  --tx-warn: #A36008;               /* Structural rail & badge amber */
+  --tx-warn-ink: #754304;           /* 7.32:1 on tint (AAA) */
+  --tx-warn-tint: #FBF1DF;
+  --tx-warn-tint-active: #F5E3C2;
+
+  --tx-err: #9E2626;                /* 7.36:1 on paper (AAA) */
+  --tx-err-ink: #871F1F;            /* 8.01:1 on tint (AAA) */
+  --tx-err-tint: #F9EAEA;
+  --tx-err-tint-active: #F2D7D7;
+
+  /* Defect Occurrences (Distinct from garment outcomes) */
+  --tx-occ-ink: #3B3363;            /* 9.85:1 on tint (AAA) */
+  --tx-occ-tint: #EFEDF6;
+  --tx-occ-border: #6D6299;
+
+  /* Typography */
+  --tx-font-sans: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --tx-font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Roboto Mono', Consolas, monospace;
+
+  /* Radii — Tight Swiss Industrial Geometry */
+  --tx-r-xs: 2px;
+  --tx-r-sm: 4px;
+  --tx-r-md: 6px;
+}

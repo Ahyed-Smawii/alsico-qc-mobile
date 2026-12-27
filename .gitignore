@@ -1,0 +1,35 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local environment & secrets (keep .env.example & .env.demo)
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.demo
+
+# Android / Capacitor build artifacts & signing keys
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/captures/
+android/app/src/main/assets/public/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+
+# Logs, OS & editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+screenshots/

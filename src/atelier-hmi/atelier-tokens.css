@@ -1,0 +1,76 @@
+/* ============================================================================
+ * ALSICO QC — Atelier Jour × Industrial HMI Design Tokens (ISOLATED PREVIEW)
+ * Direction:
+ *   - Concept A (Atelier Jour): light anti-glare surfaces, refined typography
+ *   - Concept B (Industrial HMI): tactile borders, press lips, crisp plates
+ *   - Concept C (Focus Mode): minimal chrome during active garment inspection
+ *
+ * All pairs verified WCAG AA/AAA (>= 4.5:1 normal text, >= 3:1 control borders).
+ * Does NOT modify existing src/styles/tokens.css.
+ * ============================================================================ */
+
+:root {
+  /* Light Industrial Neutral Surfaces */
+  --ahmi-canvas: #ECEFF2;          /* Matte cool neutral — anti-glare under 500–1000 lux LEDs */
+  --ahmi-surface: #FFFFFF;         /* Raised clean plate */
+  --ahmi-recessed: #E2E7EC;        /* Recessed readout / secondary bar */
+  --ahmi-hover: #F4F6F8;
+
+  /* Typography Ink (Graphite & Deep Navy) */
+  --ahmi-ink: #141C24;             /* 14.9:1 on canvas, 17.2:1 on white (AAA) */
+  --ahmi-navy: #0F2740;            /* 15.2:1 on white (AAA) — header & primary headings */
+  --ahmi-ink-secondary: #435161;   /* 8.1:1 on white, 6.5:1 on recessed (AA/AAA) */
+  --ahmi-ink-inverse: #FFFFFF;
+
+  /* Restrained Brand Accent — Petrol Teal */
+  --ahmi-brand: #0F5C6E;           /* 7.56:1 with white (AAA) */
+  --ahmi-brand-deep: #0B4350;
+  --ahmi-brand-tint: #E6F2F5;
+
+  /* Mechanical Borders (Concept B clarity) */
+  --ahmi-border-control: #5E6D7E;  /* 5.30:1 on white, 4.59:1 on canvas (AA non-text) */
+  --ahmi-border-divider: #BAC4CF;  /* Hairline structural separator */
+  --ahmi-press-lip: inset 0 -3px 0 rgba(20, 28, 36, 0.18);
+  --ahmi-press-lip-heavy: inset 0 -5px 0 rgba(10, 18, 24, 0.28);
+
+  /* Semantic Inspection Outcomes */
+  --ahmi-conforme: #047857;        /* 5.48:1 with white (AA) */
+  --ahmi-conforme-deep: #064E3B;
+  --ahmi-conforme-tint: #ECFDF5;
+  --ahmi-conforme-ink: #065F46;
+
+  --ahmi-retouche: #F59E0B;        /* 8.56:1 with #1C1300 (AAA) */
+  --ahmi-retouche-border: #92400E;
+  --ahmi-retouche-tint: #FFFBEB;
+  --ahmi-retouche-ink: #78350F;
+  --ahmi-retouche-on: #1C1300;
+
+  --ahmi-rejete: #B91C1C;          /* 6.47:1 with white (AA) */
+  --ahmi-rejete-deep: #7F1D1D;
+  --ahmi-rejete-tint: #FEF2F2;
+  --ahmi-rejete-ink: #991B1B;      /* 8.31:1 on white (AAA) */
+
+  /* Defect Occurrences (Strictly distinct from garment outcomes) */
+  --ahmi-defauts-bg: #EDE9FE;
+  --ahmi-defauts-border: #5B21B6;
+  --ahmi-defauts-ink: #4C1D95;     /* 9.23:1 on tint (AAA) */
+
+  /* Typography */
+  --ahmi-font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --ahmi-font-mono: 'JetBrains Mono', 'Fira Code', 'Roboto Mono', Consolas, monospace;
+
+  /* Spacing & Geometry (4/8dp rhythm, restrained industrial radius) */
+  --ahmi-sp-1: 4px;
+  --ahmi-sp-2: 8px;
+  --ahmi-sp-3: 12px;
+  --ahmi-sp-4: 16px;
+  --ahmi-sp-5: 20px;
+
+  --ahmi-radius-sm: 4px;
+  --ahmi-radius-md: 6px;
+  --ahmi-radius-lg: 8px;
+
+  /* Touch Ergonomics */
+  --ahmi-touch-min: 48px;
+  --ahmi-touch-comfort: 56px;
+}

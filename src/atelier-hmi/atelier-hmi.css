@@ -1,0 +1,891 @@
+/* ============================================================================
+ * ALSICO QC — Atelier Jour × Industrial HMI Layout & Components
+ * Optimized for 10" Android tablet landscape (1280×800 / 1024×768) & portrait.
+ * Ambidextrous: zero left/right dominance bias on primary controls.
+ * ============================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #atelier-root {
+  height: 100%;
+  background: var(--ahmi-canvas);
+  color: var(--ahmi-ink);
+  font-family: var(--ahmi-font-sans);
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  background: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ahmi-brand);
+  outline-offset: 2px;
+}
+
+.ahmi-mono {
+  font-family: var(--ahmi-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus Mode Shell (No permanent 240px sidebar) */
+.ahmi-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ahmi-canvas);
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * REGION A — Compact Production Context Header
+ * ============================================================================ */
+.ahmi-region-a {
+  background: var(--ahmi-surface);
+  border-bottom: 2px solid var(--ahmi-navy);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ahmi-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ahmi-menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--ahmi-border-control);
+  border-radius: var(--ahmi-radius-md);
+  background: var(--ahmi-surface);
+  color: var(--ahmi-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: var(--ahmi-press-lip);
+}
+
+.ahmi-menu-btn:active {
+  background: var(--ahmi-recessed);
+  box-shadow: none;
+}
+
+.ahmi-brand-mark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.ahmi-brand-mark strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ahmi-navy);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.ahmi-brand-mark span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ahmi-brand);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ahmi-context-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--ahmi-recessed);
+  border: 1.5px solid var(--ahmi-border-divider);
+  border-radius: var(--ahmi-radius-md);
+  overflow: hidden;
+}
+
+.ahmi-context-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ahmi-ctx-field {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ahmi-ctx-field.grow {
+  min-width: 90px;
+  max-width: 175px;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+
+.ahmi-ctx-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ahmi-ink-secondary);
+}
+
+.ahmi-ctx-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ahmi-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ahmi-ctx-value.of {
+  color: var(--ahmi-brand-deep);
+}
+
+.ahmi-ctx-sep {
+  width: 1px;
+  height: 26px;
+  background: var(--ahmi-border-divider);
+  flex-shrink: 0;
+}
+
+/* Mode Switch (1er contrôle vs Recontrôle) */
+.ahmi-mode-switch {
+  display: inline-flex;
+  background: var(--ahmi-recessed);
+  border: 1.5px solid var(--ahmi-border-control);
+  border-radius: var(--ahmi-radius-md);
+  padding: 3px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.ahmi-mode-btn {
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--ahmi-radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ahmi-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ahmi-mode-btn.active {
+  background: var(--ahmi-brand);
+  color: var(--ahmi-ink-inverse);
+}
+
+.ahmi-mode-btn.rework.active {
+  background: var(--ahmi-defauts-ink);
+  color: var(--ahmi-ink-inverse);
+}
+
+/* ============================================================================
+ * Main Workspace Container (Regions B + C)
+ * ============================================================================ */
+.ahmi-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 14px;
+  gap: 12px;
+}
+
+/* ============================================================================
+ * REGION B — Compact Inspection Counters Strip
+ * ============================================================================ */
+.ahmi-counters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 14px 1.08fr;
+  gap: 8px;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.ahmi-counter-plate {
+  background: var(--ahmi-surface);
+  border: 1.5px solid var(--ahmi-border-control);
+  border-top: 4px solid var(--ahmi-brand);
+  border-radius: var(--ahmi-radius-md);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 68px;
+}
+
+.ahmi-counter-plate.conforme { border-top-color: var(--ahmi-conforme); }
+.ahmi-counter-plate.retouche { border-top-color: var(--ahmi-retouche-border); }
+.ahmi-counter-plate.rejete { border-top-color: var(--ahmi-rejete); }
+
+.ahmi-counter-plate.defauts {
+  background: var(--ahmi-defauts-bg);
+  border-color: var(--ahmi-defauts-border);
+  border-top-width: 4px;
+}
+
+.ahmi-counter-divider {
+  display: grid;
+  place-items: center;
+  color: var(--ahmi-border-control);
+  font-weight: 800;
+  font-size: 18px;
+  user-select: none;
+}
+
+.ahmi-counter-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ahmi-counter-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ahmi-ink-secondary);
+}
+
+.ahmi-counter-plate.defauts .ahmi-counter-label {
+  color: var(--ahmi-defauts-ink);
+}
+
+.ahmi-counter-sub {
+  font-size: 11.5px;
+  color: var(--ahmi-ink-secondary);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.ahmi-counter-plate.defauts .ahmi-counter-sub {
+  color: var(--ahmi-defauts-ink);
+  font-weight: 600;
+}
+
+.ahmi-counter-val {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ahmi-navy);
+  flex-shrink: 0;
+}
+
+.ahmi-counter-plate.conforme .ahmi-counter-val { color: var(--ahmi-conforme); }
+.ahmi-counter-plate.retouche .ahmi-counter-val { color: var(--ahmi-retouche-ink); }
+.ahmi-counter-plate.rejete .ahmi-counter-val { color: var(--ahmi-rejete-ink); }
+.ahmi-counter-plate.defauts .ahmi-counter-val { color: var(--ahmi-defauts-ink); }
+
+/* Operational Feedback + Undo Row */
+.ahmi-feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ahmi-feedback-strip {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--ahmi-touch-min);
+  background: var(--ahmi-surface);
+  border: 1.5px solid var(--ahmi-border-control);
+  border-left: 5px solid var(--ahmi-brand);
+  border-radius: var(--ahmi-radius-md);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ahmi-feedback-strip.conforme {
+  background: var(--ahmi-conforme-tint);
+  border-color: var(--ahmi-conforme);
+  color: var(--ahmi-conforme-ink);
+}
+
+.ahmi-feedback-strip.retouche {
+  background: var(--ahmi-retouche-tint);
+  border-color: var(--ahmi-retouche-border);
+  color: var(--ahmi-retouche-ink);
+}
+
+.ahmi-feedback-strip.rejete {
+  background: var(--ahmi-rejete-tint);
+  border-color: var(--ahmi-rejete);
+  color: var(--ahmi-rejete-ink);
+}
+
+.ahmi-feedback-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ahmi-feedback-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ahmi-ink-secondary);
+  flex-shrink: 0;
+}
+
+.ahmi-undo-btn {
+  min-height: var(--ahmi-touch-min);
+  padding: 0 18px;
+  border-radius: var(--ahmi-radius-md);
+  border: 1.5px solid var(--ahmi-border-control);
+  background: var(--ahmi-surface);
+  color: var(--ahmi-navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--ahmi-press-lip);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ahmi-undo-btn:hover:not(:disabled) {
+  background: var(--ahmi-hover);
+}
+
+.ahmi-undo-btn:active:not(:disabled) {
+  background: var(--ahmi-recessed);
+  box-shadow: none;
+}
+
+.ahmi-undo-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================================================
+ * REGION C — Ambidextrous Inspection Controls (Two-Tier Balanced Pad)
+ * ============================================================================ */
+.ahmi-region-c {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ahmi-conforme-btn {
+  flex: 1.45;
+  min-height: 168px;
+  width: 100%;
+  background: var(--ahmi-conforme);
+  color: var(--ahmi-ink-inverse);
+  border: 2px solid var(--ahmi-conforme-deep);
+  border-radius: var(--ahmi-radius-lg);
+  box-shadow: var(--ahmi-press-lip-heavy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 16px;
+}
+
+.ahmi-conforme-btn:hover {
+  background: #056A4D;
+}
+
+.ahmi-conforme-btn:active {
+  background: var(--ahmi-conforme-deep);
+  box-shadow: none;
+}
+
+.ahmi-conforme-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+
+.ahmi-conforme-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+}
+
+.ahmi-conforme-sub {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.94;
+}
+
+.ahmi-secondary-row {
+  flex: 1;
+  min-height: 132px;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+}
+
+.ahmi-retouche-btn {
+  background: var(--ahmi-retouche);
+  color: var(--ahmi-retouche-on);
+  border: 2px solid var(--ahmi-retouche-border);
+  border-radius: var(--ahmi-radius-lg);
+  box-shadow: var(--ahmi-press-lip-heavy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  text-align: center;
+}
+
+.ahmi-retouche-btn:hover {
+  background: #E5920A;
+}
+
+.ahmi-retouche-btn:active {
+  background: #D97706;
+  box-shadow: none;
+}
+
+.ahmi-retouche-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ahmi-retouche-sub {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* REJETÉ — Distinct, deliberately LESS dominant (rare outcome) */
+.ahmi-rejete-btn {
+  background: var(--ahmi-surface);
+  color: var(--ahmi-rejete-ink);
+  border: 2px solid var(--ahmi-rejete);
+  border-radius: var(--ahmi-radius-lg);
+  box-shadow: var(--ahmi-press-lip);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  text-align: center;
+}
+
+.ahmi-rejete-btn:hover {
+  background: var(--ahmi-rejete-tint);
+}
+
+.ahmi-rejete-btn:active {
+  background: #FEE2E2;
+  box-shadow: none;
+}
+
+.ahmi-rejete-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ahmi-rejete-sub {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--ahmi-radius-sm);
+  border: 1px dashed var(--ahmi-rejete);
+  background: var(--ahmi-rejete-tint);
+}
+
+/* ============================================================================
+ * INLINE Defect Selection Panel (No stacked modals!)
+ * ============================================================================ */
+.ahmi-defect-panel {
+  flex: 1;
+  min-height: 0;
+  background: var(--ahmi-surface);
+  border: 2px solid var(--ahmi-border-control);
+  border-radius: var(--ahmi-radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ahmi-defect-head {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1.5px solid var(--ahmi-border-divider);
+  flex-wrap: wrap;
+}
+
+.ahmi-defect-head.retouche {
+  background: var(--ahmi-retouche-tint);
+  border-bottom-color: var(--ahmi-retouche-border);
+}
+
+.ahmi-defect-head.rejete {
+  background: var(--ahmi-rejete-tint);
+  border-bottom-color: var(--ahmi-rejete);
+}
+
+.ahmi-defect-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ahmi-navy);
+}
+
+.ahmi-defect-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ahmi-defect-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ahmi-defect-tile {
+  min-height: 64px;
+  padding: 10px;
+  border-radius: var(--ahmi-radius-md);
+  border: 1.5px solid var(--ahmi-border-control);
+  background: var(--ahmi-surface);
+  color: var(--ahmi-ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  box-shadow: inset 0 -2px 0 rgba(20, 28, 36, 0.08);
+}
+
+.ahmi-defect-tile:hover {
+  background: var(--ahmi-hover);
+}
+
+.ahmi-defect-tile.selected.retouche {
+  background: var(--ahmi-retouche-tint);
+  border: 2px solid var(--ahmi-retouche-border);
+  box-shadow: none;
+}
+
+.ahmi-defect-tile.selected.rejete {
+  background: var(--ahmi-rejete-tint);
+  border: 2px solid var(--ahmi-rejete);
+  box-shadow: none;
+}
+
+.ahmi-defect-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 2px solid var(--ahmi-border-control);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: transparent;
+  margin-top: 1px;
+}
+
+.ahmi-defect-tile.selected.retouche .ahmi-defect-box {
+  background: var(--ahmi-retouche-border);
+  border-color: var(--ahmi-retouche-border);
+  color: #FFFFFF;
+}
+
+.ahmi-defect-tile.selected.rejete .ahmi-defect-box {
+  background: var(--ahmi-rejete);
+  border-color: var(--ahmi-rejete);
+  color: #FFFFFF;
+}
+
+.ahmi-defect-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ahmi-ink);
+}
+
+.ahmi-defect-warn {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ahmi-retouche-ink);
+  margin-top: 3px;
+}
+
+.ahmi-defect-extras {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+}
+
+.ahmi-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ahmi-border-control);
+  border-radius: var(--ahmi-radius-md);
+  background: var(--ahmi-surface);
+  color: var(--ahmi-ink);
+  font-size: 13.5px;
+}
+
+.ahmi-photo-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--ahmi-radius-md);
+  border: 1.5px dashed var(--ahmi-border-control);
+  background: var(--ahmi-recessed);
+  color: var(--ahmi-navy);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ahmi-photo-btn.attached {
+  background: var(--ahmi-conforme-tint);
+  border: 1.5px solid var(--ahmi-conforme);
+  color: var(--ahmi-conforme-ink);
+}
+
+.ahmi-defect-foot {
+  padding: 10px 16px;
+  background: var(--ahmi-recessed);
+  border-top: 1.5px solid var(--ahmi-border-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ahmi-confirm-bar {
+  padding: 12px 16px;
+  background: var(--ahmi-rejete-tint);
+  border-top: 2px solid var(--ahmi-rejete);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ahmi-action-btn {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--ahmi-radius-md);
+  font-size: 14.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid transparent;
+  box-shadow: var(--ahmi-press-lip);
+  white-space: nowrap;
+}
+
+.ahmi-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ahmi-action-btn.cancel {
+  background: var(--ahmi-surface);
+  border-color: var(--ahmi-border-control);
+  color: var(--ahmi-navy);
+}
+
+.ahmi-action-btn.retouche {
+  background: var(--ahmi-retouche);
+  border-color: var(--ahmi-retouche-border);
+  color: var(--ahmi-retouche-on);
+}
+
+.ahmi-action-btn.rejete {
+  background: var(--ahmi-rejete);
+  border-color: var(--ahmi-rejete-deep);
+  color: var(--ahmi-ink-inverse);
+}
+
+/* Focus Mode Drawer (hidden by default) */
+.ahmi-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 39, 64, 0.45);
+  z-index: 60;
+  display: flex;
+}
+
+.ahmi-drawer {
+  width: 280px;
+  max-width: 85vw;
+  background: var(--ahmi-surface);
+  border-right: 2px solid var(--ahmi-navy);
+  height: 100%;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ahmi-drawer-item {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--ahmi-radius-md);
+  border: 1.5px solid var(--ahmi-border-divider);
+  background: var(--ahmi-surface);
+  color: var(--ahmi-navy);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  text-align: left;
+}
+
+.ahmi-drawer-item.active {
+  background: var(--ahmi-brand-tint);
+  border-color: var(--ahmi-brand);
+  color: var(--ahmi-brand-deep);
+}
+
+/* Compact Note */
+.ahmi-note {
+  font-size: 11.5px;
+  color: var(--ahmi-ink-secondary);
+}
+
+/* ============================================================================
+ * Responsive: 4:3 tablets (1024px) & Portrait tablets (800×1280)
+ * ============================================================================ */
+@media (max-width: 1120px) {
+  .ahmi-region-a {
+    flex-wrap: wrap;
+    padding: 8px 14px;
+  }
+  .ahmi-context-strip {
+    order: 3;
+    width: 100%;
+    flex: none;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .ahmi-defect-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ahmi-counter-val {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ahmi-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+  .ahmi-region-a {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+  .ahmi-context-strip {
+    order: 3;
+    width: 100%;
+    flex: none;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .ahmi-ctx-sep {
+    display: none;
+  }
+  .ahmi-ctx-field {
+    min-width: 28%;
+  }
+  .ahmi-counters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ahmi-counter-divider {
+    display: none;
+  }
+  .ahmi-counter-plate.defauts {
+    grid-column: span 2;
+  }
+  .ahmi-feedback-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ahmi-secondary-row {
+    grid-template-columns: 1fr;
+    min-height: 220px;
+  }
+  .ahmi-defect-extras {
+    grid-template-columns: 1fr;
+  }
+  .ahmi-conforme-btn {
+    min-height: 220px;
+  }
+  .ahmi-retouche-btn,
+  .ahmi-rejete-btn {
+    min-height: 112px;
+  }
+}

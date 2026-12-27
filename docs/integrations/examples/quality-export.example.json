@@ -1,0 +1,271 @@
+{
+  "_notice": "EXEMPLE NON PRODUCTION — toutes les valeurs (commande, produit, identifiants, horodatages) sont fictives et servent uniquement à illustrer le contrat d'export. Aucune donnée réelle d'employé, de production ou de Divatex n'est incluse.",
+  "format": "alsico-qc-quality-export",
+  "schemaVersion": "1.0.0",
+  "contractVersion": "1.0.0",
+  "exportId": "exp-exemple-non-production-0001",
+  "exportedAt": "2026-06-01T12:00:00.000Z",
+  "sourceApplication": {
+    "id": "alsico-qc",
+    "name": "ALSICO QC",
+    "version": "1.6.0",
+    "channel": "internship-pilot"
+  },
+  "dataOwnership": {
+    "owner": "Alsico — Contrôle Qualité Fin de Chaîne",
+    "sourceOfTruth": "Base locale ALSICO QC (IndexedDB) sur la tablette d’inspection",
+    "sourceApplication": "alsico-qc",
+    "rule": "La base locale ALSICO QC reste la seule source des enregistrements d’inspection. Les exports sont des copies dérivées en lecture seule, sans écriture retour vers l’application.",
+    "retention": "Conservation locale sur l’appareil jusqu’à suppression explicite, sauvegarde ou réinitialisation par l’entreprise."
+  },
+  "exportPermissions": {
+    "localExport": "autorisé sur l’appareil par un utilisateur du poste",
+    "externalTransfer": "nécessite une politique de données et des contrôles d’accès approuvés par Alsico",
+    "photographs": "exclues de l’export analytique ; transportées uniquement par la sauvegarde locale complète",
+    "employeeIdentifiers": "exclues par défaut ; inclusion uniquement après politique approuvée par l’entreprise",
+    "freeTextComments": "exclus par défaut ; inclusion uniquement après politique approuvée par l’entreprise",
+    "externalSynchronization": "non configurée — aucune communication réseau dans cette version"
+  },
+  "policy": {
+    "includePhotos": false,
+    "includeComments": false,
+    "includeOperatorReference": false,
+    "includeInspectorReference": false
+  },
+  "scope": {
+    "orderNumbers": null,
+    "allLocallyStoredOrders": true,
+    "period": {
+      "from": null,
+      "to": null,
+      "note": "Chaque événement porte recordedAt (ISO 8601 UTC) et eventLocalTime ; chaque session porte openedAt et updatedAt."
+    }
+  },
+  "idempotency": {
+    "stableIdentifier": "eventId",
+    "annulmentIdentifier": "eventId",
+    "duplicateHandling": "Réimporter ou réexporter conserve les mêmes eventId. Un consommateur déduplique sur eventId et traite annulledEvents comme annulations définitives.",
+    "exportId": "exp-exemple-non-production-0001"
+  },
+  "exclusionSummary": {
+    "demoOriginAlwaysExcluded": true,
+    "demoRecordsDetected": false,
+    "demoEventsExcluded": 0,
+    "outOfScopeEvents": 0,
+    "photosExcluded": true,
+    "commentsExcluded": true,
+    "operatorReferencesExcluded": true,
+    "inspectorReferencesExcluded": true
+  },
+  "recordCounts": {
+    "ordersIncluded": 1,
+    "sessions": 1,
+    "activeEvents": 2,
+    "annulledEvents": 1,
+    "rawEventsConsidered": 3
+  },
+  "events": [
+    {
+      "schemaVersion": "1.0.0",
+      "recordType": "quality-inspection-event",
+      "sourceApplication": {
+        "id": "alsico-qc",
+        "name": "ALSICO QC",
+        "version": "1.6.0"
+      },
+      "eventId": "ev-exemple-0001",
+      "sessionId": "session-OF-EXEMPLE-0001",
+      "orderNumber": "OF-EXEMPLE-0001",
+      "productReference": "REF-EXEMPLE-001",
+      "productDesignation": "Produit exemple non production",
+      "productionLine": "Ligne pilote A",
+      "sequence": 1,
+      "mode": "firstPass",
+      "isReinspection": false,
+      "outcome": "retouche",
+      "defectIds": [
+        "def-ourlet"
+      ],
+      "locationIds": [
+        "ourlet"
+      ],
+      "correctionStatus": "active",
+      "recordedAt": "2026-06-01T09:15:00.000Z",
+      "eventLocalTime": "10:15",
+      "photoAttached": false
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "recordType": "quality-inspection-event",
+      "sourceApplication": {
+        "id": "alsico-qc",
+        "name": "ALSICO QC",
+        "version": "1.6.0"
+      },
+      "eventId": "ev-exemple-0002",
+      "sessionId": "session-OF-EXEMPLE-0001",
+      "orderNumber": "OF-EXEMPLE-0001",
+      "productReference": "REF-EXEMPLE-001",
+      "productDesignation": "Produit exemple non production",
+      "productionLine": "Ligne pilote A",
+      "sequence": 2,
+      "mode": "reinspection",
+      "isReinspection": true,
+      "outcome": "conforme",
+      "defectIds": [],
+      "locationIds": [],
+      "correctionStatus": "active",
+      "recordedAt": "2026-06-01T09:20:00.000Z",
+      "eventLocalTime": "10:20",
+      "photoAttached": false
+    }
+  ],
+  "annulledEvents": [
+    {
+      "schemaVersion": "1.0.0",
+      "recordType": "quality-inspection-annulment",
+      "sourceApplication": {
+        "id": "alsico-qc",
+        "name": "ALSICO QC",
+        "version": "1.6.0"
+      },
+      "annulmentReference": "jnl-exemple-annulation-0001",
+      "eventId": "ev-exemple-0003",
+      "sessionId": "session-OF-EXEMPLE-0001",
+      "orderNumber": "OF-EXEMPLE-0001",
+      "sequence": 3,
+      "annulledAt": "2026-06-01T09:22:00.000Z",
+      "reason": "undo",
+      "rule": "Un événement annulé reste hors des événements actifs et des agrégats ; il ne doit jamais être réactivé par un consommateur."
+    }
+  ],
+  "sessions": [
+    {
+      "schemaVersion": "1.0.0",
+      "recordType": "quality-inspection-session",
+      "sourceApplication": {
+        "id": "alsico-qc",
+        "name": "ALSICO QC",
+        "version": "1.6.0"
+      },
+      "sessionId": "session-OF-EXEMPLE-0001",
+      "orderNumber": "OF-EXEMPLE-0001",
+      "productReference": "REF-EXEMPLE-001",
+      "productDesignation": "Produit exemple non production",
+      "productionLine": "Ligne pilote A",
+      "orderOrigin": "local-manual",
+      "sessionOrigin": "local-manual",
+      "openedAt": "2026-06-01T09:00:00.000Z",
+      "updatedAt": "2026-06-01T09:22:00.000Z",
+      "revision": 4,
+      "firstPass": {
+        "conforme": 0,
+        "retouche": 1,
+        "rejete": 0,
+        "inspected": 1
+      },
+      "reinspection": {
+        "conforme": 1,
+        "retouche": 0,
+        "rejete": 0,
+        "inspected": 1
+      },
+      "totalInspected": 2,
+      "defectOccurrences": {
+        "firstPass": {
+          "def-ourlet": 1
+        },
+        "reinspection": {}
+      },
+      "activeEventIds": [
+        "ev-exemple-0001",
+        "ev-exemple-0002"
+      ],
+      "annulledEventIds": [
+        "ev-exemple-0003"
+      ]
+    }
+  ],
+  "aggregates": {
+    "derived": true,
+    "derivedFrom": "events actifs uniquement (annulations exclues, origine demonstration exclue)",
+    "totalInspected": 2,
+    "byOutcome": {
+      "conforme": 1,
+      "retouche": 1,
+      "rejete": 0
+    },
+    "byMode": {
+      "firstPass": {
+        "conforme": 0,
+        "retouche": 1,
+        "rejete": 0
+      },
+      "reinspection": {
+        "conforme": 1,
+        "retouche": 0,
+        "rejete": 0
+      }
+    },
+    "qualityRate": {
+      "overall": 0.5,
+      "firstPass": 0
+    },
+    "defects": [
+      {
+        "defectId": "def-ourlet",
+        "occurrences": 1,
+        "pieces": 1,
+        "byMode": {
+          "firstPass": {
+            "occurrences": 1,
+            "pieces": 1
+          },
+          "reinspection": {
+            "occurrences": 0,
+            "pieces": 0
+          }
+        }
+      }
+    ],
+    "byProductionLine": [
+      {
+        "productionLine": "Ligne pilote A",
+        "inspected": 2,
+        "conforme": 1,
+        "retouche": 1,
+        "rejete": 0,
+        "qualityRate": 0.5,
+        "firstPassInspected": 1,
+        "firstPassConforme": 0,
+        "firstPassQualityRate": 0
+      }
+    ],
+    "byProduct": [
+      {
+        "productReference": "REF-EXEMPLE-001",
+        "inspected": 2,
+        "conforme": 1,
+        "retouche": 1,
+        "rejete": 0,
+        "qualityRate": 0.5,
+        "firstPassInspected": 1,
+        "firstPassConforme": 0,
+        "firstPassQualityRate": 0
+      }
+    ],
+    "byOrder": [
+      {
+        "orderNumber": "OF-EXEMPLE-0001",
+        "inspected": 2,
+        "conforme": 1,
+        "retouche": 1,
+        "rejete": 0,
+        "qualityRate": 0.5,
+        "firstPassInspected": 1,
+        "firstPassConforme": 0,
+        "firstPassQualityRate": 0
+      }
+    ]
+  }
+}

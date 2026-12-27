@@ -1,0 +1,97 @@
+/* ============================================================================
+ * ALSICO QC — Unified Suite Design Tokens (Android Touch-First)
+ * Harmonized with Study 4 & Digital Kaizen Board (Cobalt / Teal / Obsidian).
+ * ============================================================================ */
+
+:root {
+  /* Core Surfaces — Precision Industrial Obsidian / Slate */
+  --bg-canvas: #070B12;
+  --bg-sidebar: #0A1019;
+  --bg-card: #0F1622;
+  --bg-card-alt: #131C2B;
+  --bg-elevated: #172235;
+  --bg-row: #182334;
+  --bg-input: #0C121D;
+  --bg-nav-inactive: rgba(59, 130, 246, 0.08);
+  --bg-nav-active: #1D293B;
+  --bg-overlay: rgba(3, 7, 15, 0.80);
+
+  /* Refined Hairline Borders */
+  --border-sidebar: rgba(148, 163, 184, 0.12);
+  --border-card: rgba(148, 163, 184, 0.13);
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-control: rgba(148, 163, 184, 0.25);
+  --border-focus: #3B82F6;
+
+  /* Typography Colors */
+  --text-white: #F8FAFC;
+  --text-primary: #E2E8F0;
+  --text-secondary: #9FB0C6;
+  --text-subtle: #7C90AA;
+  --text-muted: #5D728E;
+
+  /* ALSICO Suite Brand & Data Accents */
+  --accent-cyan: #3B82F6;
+  --accent-cyan-soft: #93C5FD;
+  --accent-cyan-bg: rgba(59, 130, 246, 0.14);
+  --accent-lavender: #818CF8;
+  --accent-lavender-bg: rgba(129, 140, 248, 0.14);
+  --accent-purple-chip: rgba(99, 102, 241, 0.16);
+  --accent-purple-text: #A5B4FC;
+  --accent-blue: #2563EB;
+  --accent-teal: #14B8A6;
+  --accent-amber: #F59E0B;
+  --accent-orange: #F97316;
+  --accent-orange-deep: #C2410C;
+  --accent-red: #F43F5E;
+  --accent-lime: #84CC16;
+  --accent-pink: #EC4899;
+
+  /* Semantic QC Outcome Tokens (High-contrast for workshop lighting) */
+  --qc-conforme: #10B981;
+  --qc-conforme-deep: #047857;
+  --qc-conforme-bg: rgba(16, 185, 129, 0.15);
+  --qc-conforme-border: rgba(52, 211, 153, 0.42);
+
+  --qc-retouche: #F59E0B;
+  --qc-retouche-deep: #B45309;
+  --qc-retouche-bg: rgba(245, 158, 11, 0.15);
+  --qc-retouche-border: rgba(251, 191, 36, 0.46);
+
+  --qc-rejete: #F43F5E;
+  --qc-rejete-deep: #BE123C;
+  --qc-rejete-bg: rgba(244, 63, 94, 0.15);
+  --qc-rejete-border: rgba(251, 113, 133, 0.46);
+
+  --qc-defauts: #818CF8;
+  --qc-defauts-bg: rgba(129, 140, 248, 0.15);
+  --qc-defauts-border: rgba(129, 140, 248, 0.45);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', Consolas, monospace;
+
+  /* Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radii */
+  --radius-sm: 9px;
+  --radius-md: 11px;
+  --radius-card: 15px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --topbar-h: 68px;
+
+  /* Touch Targets (Android smartphone/tablet-first) */
+  --touch-min: 48px;
+  --touch-lg: 60px;
+}

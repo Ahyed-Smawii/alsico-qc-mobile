@@ -1,0 +1,954 @@
+/* ============================================================================
+ * ALSICO QC — THE WORKWEAR ATELIER (v2)
+ * Split-Stage Garment-Centred Layout · Zero Dashboard Boilerplate
+ * ============================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #atelier-v2-root {
+  height: 100%;
+  background: var(--wa-alabaster);
+  color: var(--wa-ink);
+  font-family: var(--wa-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  background: transparent;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--wa-brass);
+  outline-offset: 2px;
+}
+
+.wa-mono {
+  font-family: var(--wa-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Split-Stage Root (41% Marine Garment Specimen | 59% Alabaster Studio Sheet) */
+.wa-stage {
+  height: 100dvh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 41% 59%;
+  overflow: hidden;
+  background: var(--wa-alabaster);
+}
+
+/* ============================================================================
+ * LEFT STAGE — Deep Marine Garment Specimen Plate
+ * ============================================================================ */
+.wa-specimen {
+  background: var(--wa-marine);
+  color: var(--wa-cream);
+  padding: 24px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 0;
+  position: relative;
+}
+
+.wa-specimen-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wa-marine-line);
+}
+
+.wa-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wa-wordmark-brand {
+  font-family: var(--wa-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--wa-cream);
+  line-height: 1;
+}
+
+.wa-wordmark-sub {
+  font-family: var(--wa-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wa-brass-bright);
+}
+
+.wa-specimen-ref {
+  text-align: right;
+}
+
+.wa-specimen-ref-code {
+  font-family: var(--wa-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wa-cream);
+  letter-spacing: 0.03em;
+}
+
+.wa-specimen-ref-client {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wa-sand);
+  margin-top: 2px;
+}
+
+/* Technical Flat Container */
+.wa-flat-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+
+.wa-flat-svg {
+  width: 100%;
+  max-width: 390px;
+  max-height: 390px;
+  height: auto;
+  display: block;
+}
+
+/* Interactive Garment Zone Chips (optional reference during defect qualification) */
+.wa-zone-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.wa-zone-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--wa-sand);
+  font-family: var(--wa-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wa-zone-btn:hover {
+  border-color: var(--wa-brass-bright);
+  color: var(--wa-cream);
+}
+
+.wa-zone-btn.active {
+  background: var(--wa-brass-bright);
+  border-color: var(--wa-brass-bright);
+  color: #181410;
+  font-weight: 700;
+}
+
+.wa-zone-num {
+  opacity: 0.78;
+}
+
+.wa-disclaimer {
+  font-size: 11px;
+  color: var(--wa-sand);
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* Bottom Garment Tag Strip on Marine Plate */
+.wa-specimen-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--wa-marine-line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wa-foot-k {
+  font-family: var(--wa-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wa-sand);
+}
+
+.wa-foot-v {
+  font-family: var(--wa-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wa-cream);
+  margin-top: 2px;
+}
+
+.wa-foot-pill {
+  font-family: var(--wa-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wa-brass-bright);
+  border: 1px solid rgba(226, 180, 120, 0.55);
+  padding: 4px 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * RIGHT STAGE — Calm Alabaster Editorial Workspace
+ * ============================================================================ */
+.wa-studio {
+  background: var(--wa-alabaster);
+  padding: 18px 30px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Minimal Top Controls Row */
+.wa-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.wa-nav-trigger {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--wa-border);
+  border-radius: 3px;
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wa-nav-trigger:hover { background: var(--wa-stone); }
+
+.wa-pass-toggle {
+  display: inline-flex;
+  border: 1.5px solid var(--wa-border);
+  border-radius: 3px;
+  background: var(--wa-stone);
+  padding: 2px;
+  gap: 2px;
+}
+
+.wa-pass-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wa-umber);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.wa-pass-btn.active {
+  background: var(--wa-ink);
+  color: var(--wa-cream);
+}
+
+.wa-pass-btn.rework.active {
+  background: var(--wa-brass);
+  color: var(--wa-alabaster);
+}
+
+/* Editorial Garment Heading Block */
+.wa-title-block {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wa-rule);
+  flex-shrink: 0;
+}
+
+.wa-eyebrow {
+  font-family: var(--wa-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wa-brass);
+  margin-bottom: 4px;
+}
+
+.wa-headline {
+  font-family: var(--wa-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--wa-ink);
+}
+
+.wa-subline {
+  font-size: 14px;
+  color: var(--wa-umber);
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.wa-sep {
+  color: var(--wa-border);
+}
+
+/* Unboxed Inline Typographic Counter Strip (NOT KPI cards!) */
+.wa-stats-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.wa-stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.wa-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wa-stat.occ {
+  padding-left: 14px;
+  border-left: 1.5px solid var(--wa-rule);
+}
+
+.wa-stat-num {
+  font-family: var(--wa-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--wa-ink);
+}
+
+.wa-stat-num.ok { color: var(--wa-forest-ink); }
+.wa-stat-num.warn { color: var(--wa-brass-ink); }
+.wa-stat-num.err { color: var(--wa-oxblood-ink); }
+
+.wa-stat-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wa-umber);
+}
+
+.wa-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wa-progress-track {
+  flex: 1;
+  height: 5px;
+  background: var(--wa-stone);
+  display: flex;
+  overflow: hidden;
+  gap: 1px;
+}
+
+.wa-progress-track span.ok { background: var(--wa-forest); }
+.wa-progress-track span.warn { background: var(--wa-brass); }
+.wa-progress-track span.err { background: var(--wa-oxblood); }
+
+.wa-progress-meta {
+  font-family: var(--wa-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wa-umber);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * Deliberate Verdict Actions — Refined Craft, NO Giant Green Billboard
+ * ============================================================================ */
+.wa-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+}
+
+.wa-btn-conforme {
+  min-height: 136px;
+  width: 100%;
+  background: var(--wa-forest);
+  color: var(--wa-alabaster);
+  border: 2px solid var(--wa-forest-deep);
+  border-radius: 4px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+
+.wa-btn-conforme:hover { background: #164E36; }
+.wa-btn-conforme:active { background: var(--wa-forest-deep); }
+
+.wa-conforme-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wa-seal-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(247, 245, 240, 0.7);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.wa-conforme-kicker {
+  font-family: var(--wa-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.85);
+}
+
+.wa-conforme-title {
+  font-family: var(--wa-serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--wa-alabaster);
+}
+
+.wa-conforme-right {
+  font-family: var(--wa-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border: 1.5px solid rgba(247, 245, 240, 0.55);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.wa-secondary-actions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.wa-btn-retouche,
+.wa-btn-rejete {
+  min-height: 104px;
+}
+
+.wa-btn-retouche {
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  border: 1.5px solid var(--wa-brass);
+  border-left: 6px solid var(--wa-brass);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+
+.wa-btn-retouche:hover { background: var(--wa-brass-tint); }
+.wa-btn-retouche:active { background: #EFE1C8; }
+
+.wa-btn-rejete {
+  background: var(--wa-sheet);
+  color: var(--wa-oxblood-ink);
+  border: 1.5px solid var(--wa-oxblood);
+  border-left: 6px solid var(--wa-oxblood);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+
+.wa-btn-rejete:hover { background: var(--wa-oxblood-tint); }
+.wa-btn-rejete:active { background: #F0D6D6; }
+
+.wa-sec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wa-sec-title {
+  font-family: var(--wa-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--wa-ink);
+}
+
+.wa-sec-desc {
+  font-size: 12.5px;
+  color: var(--wa-umber);
+  margin-top: 2px;
+}
+
+.wa-sec-tag {
+  font-family: var(--wa-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wa-brass-ink);
+}
+
+.wa-sec-tag.err { color: var(--wa-oxblood-ink); }
+
+/* Minimal Woven Inspection Ticket Footer + Quiet Undo */
+.wa-ticket-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--wa-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.wa-ticket {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wa-ticket-stamp {
+  font-family: var(--wa-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1.5px solid var(--wa-forest);
+  color: var(--wa-forest-ink);
+  background: var(--wa-forest-tint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wa-ticket-stamp.retouche {
+  border-color: var(--wa-brass);
+  color: var(--wa-brass-ink);
+  background: var(--wa-brass-tint);
+}
+
+.wa-ticket-stamp.rejete {
+  border-color: var(--wa-oxblood);
+  color: var(--wa-oxblood-ink);
+  background: var(--wa-oxblood-tint);
+}
+
+.wa-ticket-stamp.neutral {
+  border-color: var(--wa-border);
+  color: var(--wa-umber);
+  background: var(--wa-stone);
+}
+
+.wa-ticket-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wa-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-ticket-time {
+  font-family: var(--wa-mono);
+  font-size: 12px;
+  color: var(--wa-umber);
+  flex-shrink: 0;
+}
+
+.wa-undo-btn {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--wa-border);
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wa-undo-btn:hover:not(:disabled) { background: var(--wa-stone); }
+.wa-undo-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============================================================================
+ * DEFECT QUALIFICATION DOSSIER (Right Stage replaces verdict actions)
+ * ============================================================================ */
+.wa-dossier-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.wa-def-group-lbl {
+  font-family: var(--wa-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wa-umber);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--wa-rule);
+  margin-bottom: 6px;
+}
+
+.wa-def-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.wa-def-btn {
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1.5px solid var(--wa-border);
+  border-radius: 3px;
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 0.08s ease;
+}
+
+.wa-def-btn:hover { background: var(--wa-stone); }
+
+.wa-def-btn.sel.retouche {
+  background: var(--wa-brass-tint);
+  border-color: var(--wa-brass);
+  border-left: 5px solid var(--wa-brass);
+}
+
+.wa-def-btn.sel.rejete {
+  background: var(--wa-oxblood-tint);
+  border-color: var(--wa-oxblood);
+  border-left: 5px solid var(--wa-oxblood);
+}
+
+.wa-def-box {
+  width: 19px;
+  height: 19px;
+  border-radius: 2px;
+  border: 1.5px solid var(--wa-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: transparent;
+}
+
+.wa-def-btn.sel.retouche .wa-def-box {
+  background: var(--wa-brass);
+  border-color: var(--wa-brass);
+  color: var(--wa-alabaster);
+}
+
+.wa-def-btn.sel.rejete .wa-def-box {
+  background: var(--wa-oxblood);
+  border-color: var(--wa-oxblood);
+  color: var(--wa-alabaster);
+}
+
+.wa-def-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wa-def-verify {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--wa-brass-ink);
+  margin-top: 2px;
+}
+
+/* Selected Defect Chips + Comment + Photo */
+.wa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wa-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 2px;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wa-chip.retouche {
+  background: var(--wa-brass-tint);
+  border-color: var(--wa-brass);
+  color: var(--wa-brass-ink);
+}
+
+.wa-chip.rejete {
+  background: var(--wa-oxblood-tint);
+  border-color: var(--wa-oxblood);
+  color: var(--wa-oxblood-ink);
+}
+
+.wa-chip button {
+  color: inherit;
+  font-weight: 800;
+}
+
+.wa-dossier-extras {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.wa-textarea {
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  resize: none;
+  padding: 8px 11px;
+  border: 1.5px solid var(--wa-border);
+  border-radius: 3px;
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  font-size: 13px;
+}
+
+.wa-photo-slot {
+  height: 54px;
+  min-height: 54px;
+  width: 100%;
+  border: 1.5px dashed var(--wa-border);
+  border-radius: 3px;
+  background: var(--wa-stone);
+  color: var(--wa-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.wa-photo-slot.attached {
+  border-style: solid;
+  border-color: var(--wa-forest);
+  background: var(--wa-forest-tint);
+  color: var(--wa-forest-ink);
+}
+
+/* Validation / Reject Confirmation Footer */
+.wa-dossier-foot {
+  padding-top: 12px;
+  border-top: 1.5px solid var(--wa-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.wa-dossier-foot.confirming {
+  background: var(--wa-oxblood-tint);
+  border-top: 2px solid var(--wa-oxblood);
+  padding: 12px 14px;
+  margin: 0 -10px -6px;
+}
+
+.wa-foot-cta {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+}
+
+.wa-foot-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+.wa-foot-cta.cancel { background: var(--wa-sheet); border-color: var(--wa-border); color: var(--wa-ink); }
+.wa-foot-cta.retouche { background: var(--wa-brass); border-color: var(--wa-brass); color: var(--wa-alabaster); }
+.wa-foot-cta.rejete-step1 { background: var(--wa-sheet); border-color: var(--wa-oxblood); color: var(--wa-oxblood-ink); }
+.wa-foot-cta.rejete-confirm { background: var(--wa-oxblood); border-color: var(--wa-oxblood-deep); color: var(--wa-alabaster); }
+
+/* Drawer */
+.wa-drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 34, 48, 0.48);
+  z-index: 60;
+  display: flex;
+}
+
+.wa-drawer {
+  width: 280px;
+  max-width: 84vw;
+  background: var(--wa-alabaster);
+  border-right: 2px solid var(--wa-marine);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-drawer-item {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wa-rule);
+  border-radius: 3px;
+  background: var(--wa-sheet);
+  color: var(--wa-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  text-align: left;
+}
+
+.wa-drawer-item.active {
+  background: var(--wa-marine);
+  color: var(--wa-cream);
+  border-color: var(--wa-marine);
+}
+
+/* ============================================================================
+ * Responsive — 4:3 (1024×768) & Portrait (800×1280)
+ * ============================================================================ */
+@media (max-width: 1120px) {
+  .wa-stage { grid-template-columns: 38% 62%; }
+  .wa-specimen { padding: 20px; }
+  .wa-studio { padding: 18px 22px 16px; }
+  .wa-headline { font-size: 26px; }
+  .wa-stat-num { font-size: 24px; }
+  .wa-conforme-title { font-size: 26px; }
+}
+
+@media (max-width: 880px) {
+  .wa-stage {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .wa-specimen {
+    padding: 18px 20px;
+  }
+  .wa-flat-svg {
+    max-width: 260px;
+    max-height: 240px;
+  }
+  .wa-studio {
+    padding: 20px;
+    overflow: visible;
+  }
+  .wa-dossier-scroll {
+    overflow: visible;
+  }
+  .wa-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 12px;
+  }
+  .wa-stat.occ {
+    padding-left: 0;
+    border-left: none;
+  }
+  .wa-secondary-actions,
+  .wa-def-grid,
+  .wa-dossier-extras {
+    grid-template-columns: 1fr;
+  }
+  .wa-ticket-footer {
+    flex-wrap: wrap;
+  }
+}
