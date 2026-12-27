@@ -1,11 +1,17 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getSupabaseClient, getSupabaseConfig } from './supabaseClient.js';
-import { getPendingSyncSummary, syncQcEventsAndAnnulments } from './supabaseSyncAdapter.js';
+import {
+  getPendingSyncSummary,
+  pullLatestScheduleFromSupabase,
+  subscribeToScheduleRealtime,
+  syncQcEventsAndAnnulments,
+} from './supabaseSyncAdapter.js';
 import './cloud-sync-bar.css';
 
 /**
  * Touch-friendly, brand-consistent Cloud Sync & Auth bar for QC Mobile (Android).
- * Automatically hides cleanly when Supabase env vars are not configured.
+ * Automatically syncs QC events/annulments UP to Supabase and Study 4 schedules DOWN
+ * via Supabase Realtime whenever signed in & online.
  */
 export function CloudSyncBar() {
   const config = getSupabaseConfig();
@@ -19,6 +25,8 @@ export function CloudSyncBar() {
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const autoPushTimerRef = useRef(null);
+  const initialSyncDoneForUserRef = useRef(null);
 
   const refreshPending = useCallback(async () => {
     try {
@@ -29,15 +37,34 @@ export function CloudSyncBar() {
     }
   }, []);
 
-  const handleSync = useCallback(async () => {
+  const handleSync = useCallback(async ({ silentIfClean = false } = {}) => {
     setBusy(true);
     try {
-      const res = await syncQcEventsAndAnnulments();
-      setStatus({
-        tone: res.ok ? 'ok' : res.code === 'SYNC_PARTIAL' ? 'warn' : 'err',
-        text: res.message,
-      });
+      const [pushRes, schedRes] = await Promise.all([
+        syncQcEventsAndAnnulments(),
+        pullLatestScheduleFromSupabase(),
+      ]);
       await refreshPending();
+
+      const parts = [];
+      if (pushRes.code !== 'UP_TO_DATE' || !silentIfClean) {
+        parts.push(pushRes.message);
+      }
+      if (schedRes.updated) {
+        parts.push(schedRes.message);
+      } else if (!schedRes.ok && schedRes.code !== 'AUTH_REQUIRED') {
+        parts.push(schedRes.message);
+      }
+
+      if (parts.length > 0) {
+        const tone =
+          !pushRes.ok && pushRes.code !== 'SYNC_PARTIAL'
+            ? 'err'
+            : pushRes.code === 'SYNC_PARTIAL' || (!schedRes.ok && schedRes.code !== 'AUTH_REQUIRED')
+              ? 'warn'
+              : 'ok';
+        setStatus({ tone, text: parts.join(' · ') });
+      }
     } finally {
       setBusy(false);
     }
@@ -54,7 +81,7 @@ export function CloudSyncBar() {
     const onOnline = () => {
       setIsOnline(true);
       refreshPending().then(() => {
-        if (user) handleSync();
+        if (user) handleSync({ silentIfClean: false });
       });
     };
     const onOffline = () => setIsOnline(false);
@@ -66,6 +93,45 @@ export function CloudSyncBar() {
       window.removeEventListener('offline', onOffline);
     };
   }, [refreshPending, handleSync, user]);
+
+  // Auto-sync bidirectionally when user signs in, on Realtime schedule update, and after recording events
+  useEffect(() => {
+    if (!user || !isOnline) return undefined;
+    if (initialSyncDoneForUserRef.current !== user.id) {
+      initialSyncDoneForUserRef.current = user.id;
+      handleSync({ silentIfClean: true });
+    }
+
+    const unsubSchedule = subscribeToScheduleRealtime({
+      onChange: () => {
+        pullLatestScheduleFromSupabase().then((res) => {
+          if (res.updated) setStatus({ tone: 'ok', text: res.message });
+        });
+      },
+    });
+
+    const onLocalEventRecorded = () => {
+      refreshPending();
+      if (autoPushTimerRef.current) window.clearTimeout(autoPushTimerRef.current);
+      autoPushTimerRef.current = window.setTimeout(() => {
+        syncQcEventsAndAnnulments().then((res) => {
+          refreshPending();
+          if (res.ok && res.code !== 'UP_TO_DATE') {
+            setStatus({ tone: 'ok', text: `Auto-sync : ${res.message}` });
+          } else if (!res.ok && res.code !== 'UP_TO_DATE') {
+            setStatus({ tone: 'warn', text: res.message });
+          }
+        });
+      }, 1200);
+    };
+
+    window.addEventListener('alsico-qc-event-recorded', onLocalEventRecorded);
+    return () => {
+      unsubSchedule();
+      window.removeEventListener('alsico-qc-event-recorded', onLocalEventRecorded);
+      if (autoPushTimerRef.current) window.clearTimeout(autoPushTimerRef.current);
+    };
+  }, [user, isOnline, handleSync, refreshPending]);
 
   if (!config.configured) return null;
 

@@ -1,5 +1,7 @@
 import { STORES, SYNC_STATUS } from '../storage/schema.js';
 import { openDatabase, requestAsPromise, withTransaction } from '../storage/database.js';
+import { applySchedulePackage, getScheduleOverview } from '../storage/scheduleRepository.js';
+import { loadWorkstationConfig } from '../storage/workstationRepository.js';
 import { getSupabaseClient } from './supabaseClient.js';
 import {
   DEMO_ORIGIN,
@@ -319,5 +321,190 @@ export async function syncQcEventsAndAnnulments({ client = getSupabaseClient() }
       failedSessions,
       failedReceipts,
     },
+  };
+}
+
+/**
+ * Pulls the latest `published` schedule version + entries from Supabase and applies it
+ * idempotently using QC Mobile's existing `applySchedulePackage()` contract validator.
+ * Dispatches `alsico-qc-schedule-updated` so the UI refreshes immediately.
+ */
+export async function pullLatestScheduleFromSupabase({ client = getSupabaseClient() } = {}) {
+  if (!client) {
+    return { ok: false, code: 'SYNC_NOT_CONFIGURED', updated: false, message: 'Supabase non configuré.' };
+  }
+  const { data: sessionData } = await client.auth.getSession();
+  if (!sessionData?.session?.user) {
+    return { ok: false, code: 'AUTH_REQUIRED', updated: false, message: 'Connexion requise.' };
+  }
+
+  const { data: latestVer, error: verErr } = await client
+    .from('schedule_versions')
+    .select('*')
+    .eq('status', 'published')
+    .order('sequence_number', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (verErr) {
+    return { ok: false, code: 'SUPABASE_READ_ERROR', updated: false, message: verErr.message };
+  }
+  if (!latestVer) {
+    return { ok: true, code: 'NO_REMOTE_SCHEDULE', updated: false, message: 'Aucun planning publié sur Supabase.' };
+  }
+
+  const workstation = await loadWorkstationConfig().catch(() => null);
+  const overview = await getScheduleOverview({
+    line: (workstation && workstation.ligne) || '',
+    businessDate: null,
+  }).catch(() => ({ activeSchedule: null }));
+
+  if (overview?.activeSchedule?.versionId === latestVer.version_id) {
+    return {
+      ok: true,
+      code: 'SCHEDULE_UP_TO_DATE',
+      updated: false,
+      versionId: latestVer.version_id,
+      revisionLabel: latestVer.revision_label,
+      message: `Planning ${latestVer.revision_label} déjà actif.`,
+    };
+  }
+
+  const { data: entries, error: entErr } = await client
+    .from('schedule_entries')
+    .select('*')
+    .eq('version_id', latestVer.version_id)
+    .order('business_date', { ascending: true })
+    .order('sequence_in_day', { ascending: true });
+
+  if (entErr) {
+    return { ok: false, code: 'SUPABASE_READ_ERROR', updated: false, message: entErr.message };
+  }
+  if (!entries || entries.length === 0) {
+    return { ok: true, code: 'EMPTY_REMOTE_SCHEDULE', updated: false, message: 'Planning distant vide.' };
+  }
+
+  const normalizedEntries = entries
+    .filter((e) => e.business_date && e.production_line && e.order_number && Number.isInteger(e.daily_scheduled_quantity) && e.daily_scheduled_quantity >= 1)
+    .map((e, idx) => ({
+      schemaVersion: '1.0.0',
+      recordType: 'production-schedule-entry',
+      scheduleEntryId: String(e.schedule_entry_id),
+      businessDate: e.business_date,
+      productionLine: e.production_line,
+      productionLineRaw: e.production_line,
+      orderNumber: e.order_number,
+      productReference: e.product_reference || null,
+      productDesignation: e.product_designation || null,
+      dailyScheduledQuantity: e.daily_scheduled_quantity,
+      totalOrderQuantity: Number.isInteger(e.total_order_quantity) && e.total_order_quantity >= 1 ? e.total_order_quantity : null,
+      sequenceInDay: Number.isInteger(e.sequence_in_day) && e.sequence_in_day >= 1 ? e.sequence_in_day : idx + 1,
+      shift: e.shift || null,
+      entryStatus: 'active',
+      sourceRowNumber: Number.isInteger(e.source_row_number) && e.source_row_number >= 1 ? e.source_row_number : idx + 2,
+      sourceExtras: e.source_extras || null,
+    }));
+
+  if (normalizedEntries.length === 0) {
+    return { ok: true, code: 'NO_VALID_ENTRIES', updated: false, message: 'Aucune ligne valide dans le planning distant.' };
+  }
+
+  const targetLine =
+    (workstation && workstation.ligne && String(workstation.ligne).trim()) ||
+    normalizedEntries[0].productionLine;
+
+  const pkg = {
+    format: 'alsico-study4-schedule-export',
+    schemaVersion: '1.0.0',
+    contractVersion: '1.0.0',
+    contractStatus: 'provisional-pending-alsico-signoff',
+    exportId: `supa-sched-${latestVer.version_id}`,
+    exportedAt: latestVer.updated_at || latestVer.created_at || new Date().toISOString(),
+    sourceApplication: {
+      id: 'alsico-study4-dashboard',
+      name: 'ALSICO Study 4 Dashboard',
+      version: '0.2.0',
+    },
+    scheduleVersion: {
+      versionId: latestVer.version_id,
+      revisionLabel: latestVer.revision_label,
+      sequenceNumber: latestVer.sequence_number,
+      status: 'published',
+      supersedesVersionId: latestVer.supersedes_version_id || null,
+      restoredFromVersionId: latestVer.restored_from_version_id || null,
+      revisionReason: latestVer.revision_reason || '',
+      coveredDateRange: {
+        from: latestVer.covered_from || null,
+        to: latestVer.covered_to || null,
+      },
+      createdAt: latestVer.created_at || new Date().toISOString(),
+    },
+    sourceProvenance: {
+      sourceSystem: latestVer.source_system || 'supabase-study4-sync',
+      fileName: latestVer.source_file_name || `${latestVer.revision_label}.json`,
+      fileType: 'supabase-sync',
+      fileSha256: latestVer.source_file_sha256 || null,
+      importedAt: latestVer.created_at || new Date().toISOString(),
+    },
+    idempotency: {
+      stableVersionKey: 'versionId',
+      stableEntryKey: 'scheduleEntryId',
+      compositeBusinessKey: ['businessDate', 'productionLine', 'orderNumber', 'shift', 'sequenceInDay'],
+    },
+    recordCounts: {
+      entries: normalizedEntries.length,
+      distinctOrders: new Set(normalizedEntries.map((e) => e.orderNumber)).size,
+      distinctLines: new Set(normalizedEntries.map((e) => e.productionLine)).size,
+    },
+    entries: normalizedEntries,
+  };
+
+  try {
+    const applied = await applySchedulePackage(pkg, { line: targetLine });
+    if (!applied.duplicate && typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('alsico-qc-schedule-updated', {
+          detail: {
+            versionId: latestVer.version_id,
+            revisionLabel: latestVer.revision_label,
+            entriesCreated: applied.entriesCreated || 0,
+            line: targetLine,
+          },
+        }),
+      );
+    }
+    return {
+      ok: true,
+      code: applied.duplicate ? 'SCHEDULE_UP_TO_DATE' : 'SCHEDULE_UPDATED',
+      updated: !applied.duplicate,
+      versionId: latestVer.version_id,
+      revisionLabel: latestVer.revision_label,
+      entriesCount: normalizedEntries.length,
+      message: applied.duplicate
+        ? `Planning ${latestVer.revision_label} déjà synchronisé.`
+        : `Planning ${latestVer.revision_label} reçu automatiquement depuis Étude 4 (${normalizedEntries.length} lignes).`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      code: err.code || 'SCHEDULE_APPLY_ERROR',
+      updated: false,
+      message: `Planning distant non appliqué : ${err.message}`,
+    };
+  }
+}
+
+/**
+ * Subscribes to Realtime changes on `schedule_versions` so QC Mobile updates immediately
+ * when Study 4 publishes a new planning version.
+ */
+export function subscribeToScheduleRealtime({ onChange, client = getSupabaseClient() }) {
+  if (!client || typeof onChange !== 'function') return () => {};
+  const channel = client
+    .channel('qc-mobile-schedule-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'schedule_versions' }, () => onChange())
+    .subscribe();
+  return () => {
+    client.removeChannel(channel);
   };
 }

@@ -316,6 +316,19 @@ export function AlsicoQCApp() {
     };
   }, [boot.status, businessDate, workstation.ligne, session, scheduleRefreshToken]);
 
+  useEffect(() => {
+    const onScheduleUpdated = (ev) => {
+      setScheduleRefreshToken((token) => token + 1);
+      const label = ev?.detail?.revisionLabel || 'nouvelle révision';
+      setAppNotice({
+        tone: 'ok',
+        text: `Planning mis à jour automatiquement depuis Étude 4 : ${label}.`,
+      });
+    };
+    window.addEventListener('alsico-qc-schedule-updated', onScheduleUpdated);
+    return () => window.removeEventListener('alsico-qc-schedule-updated', onScheduleUpdated);
+  }, []);
+
   const nextSequence = session ? session.current.sessionCount + 1 : 0;
 
   const dismissSaveError = () => {
@@ -379,6 +392,9 @@ export function AlsicoQCApp() {
       setSaveState({ status: 'idle' });
       if (options.closeDraft) discardDraft();
       playRecordCue(result, { outcome: payload.outcome, mode: payload.mode });
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('alsico-qc-event-recorded'));
+      }
     } catch (error) {
       setSaveState({
         status: 'error',
@@ -525,6 +541,9 @@ export function AlsicoQCApp() {
       setRestoredNotice(false);
       setSaveState({ status: 'idle' });
       playUndoCue(result, { requestId });
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('alsico-qc-event-recorded'));
+      }
     } catch (error) {
       setSaveState({
         status: 'error',
